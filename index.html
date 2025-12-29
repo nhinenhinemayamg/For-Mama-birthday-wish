@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dear Mama 💕</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    font-family:'Poppins', sans-serif;
+    background:linear-gradient(to bottom,#fde2e4,#fff);
+    color:#333;
+    overflow-x:hidden;
+}
+
+section{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px 16px;
+    text-align:center;
+}
+
+/* Fade on scroll */
+.fade{
+    opacity:0;
+    transform:translateY(25px);
+    transition:1.2s ease;
+}
+.fade.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+h1,h2{
+    font-family:'Playfair Display', serif;
+    color:#c9184a;
+}
+
+p{
+    font-size:1.05rem;
+    line-height:1.9;
+    max-width:720px;
+    margin:18px auto;
+}
+
+/* Buttons */
+.music-btn{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#c9184a;
+    color:#fff;
+    border:none;
+    padding:12px 18px;
+    border-radius:30px;
+    cursor:pointer;
+    z-index:999;
+}
+
+.show-btn{
+    background:#ff4d6d;
+    color:white;
+    border:none;
+    padding:10px 22px;
+    border-radius:25px;
+    cursor:pointer;
+    margin:15px auto 10px;
+}
+
+/* ===== FULL WIDTH SLIDESHOW ===== */
+.slideshow{
+    position:relative;
+    width:100%;
+    max-width:420px;      /* desktop limit */
+    height:70vh;          /* mobile full feel */
+    max-height:520px;
+    margin:12px auto 0;
+    display:none;
+    overflow:hidden;
+    border-radius:22px;
+}
+
+.slideshow img{
+    position:absolute;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity:0;
+    animation:fadeSlide 12s infinite;
+}
+
+.slideshow img:nth-child(1){animation-delay:0s;}
+.slideshow img:nth-child(2){animation-delay:4s;}
+.slideshow img:nth-child(3){animation-delay:8s;}
+
+@keyframes fadeSlide{
+    0%{opacity:0;}
+    10%{opacity:1;}
+    35%{opacity:1;}
+    45%{opacity:0;}
+    100%{opacity:0;}
+}
+
+/* Floating hearts */
+.floating-hearts span{
+    position:fixed;
+    bottom:-20px;
+    animation:rise linear infinite;
+    opacity:0.7;
+}
+
+@keyframes rise{
+    0%{transform:translateY(0);opacity:0;}
+    10%{opacity:0.8;}
+    100%{transform:translateY(-110vh);opacity:0;}
+}
+
+.date{
+    opacity:0.7;
+    font-size:0.9rem;
+    margin-top:10px;
+}
+
+footer{
+    font-size:0.8rem;
+    opacity:0.6;
+    padding:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="floating-hearts"></div>
+
+<!-- Music -->
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+<button class="music-btn" onclick="playMusic()">Tap to start music 💖</button>
+
+<!-- Section 1 -->
+<section>
+<div class="fade">
+<h2>Dear Mama,</h2>
+<p>
+From the moment you entered my life,  
+you became my calm in every storm.  
+Your love feels like home —  
+soft, warm, and endlessly comforting.
+</p>
+</div>
+</section>
+
+<!-- Section 2 -->
+<section>
+<div class="fade">
+<h2>Our Memories 💞</h2>
+<p>
+These moments are not just photos.  
+They are pieces of my heart,  
+captured in time and wrapped in love.
+</p>
+
+<button class="show-btn" onclick="startSlideshow()">
+Tap to relive our memories 📸
+</button>
+
+<!-- FULL WIDTH SLIDESHOW -->
+<div id="slideshow" class="slideshow">
+    <img src="c:\Users\USER\OneDrive\Desktop\Ma Ma\viber_image_2025-12-29_23-18-43-675.jpg">
+    <img src="c:\Users\USER\OneDrive\Desktop\Ma Ma\viber_image_2025-12-29_23-18-43-646.jpg">
+    <img src="c:\Users\USER\OneDrive\Desktop\Ma Ma\viber_image_2025-12-29_23-18-43-720.jpg">
+</div>
+
+</div>
+</section>
+
+<!-- Section 3 -->
+<section>
+<div class="fade">
+<h1>Happy Birthday 🎂</h1>
+<h2>Mama 💕</h2>
+<p>
+May your days be filled with soft smiles,  
+quiet happiness, and endless love.  
+Thank you for being my heart’s safest place.
+<br><br>
+I will always choose you — today and forever.
+</p>
+<div class="date">2 • 1 • 2026</div>
+</div>
+</section>
+
+<footer>
+Made with love 💖
+</footer>
+
+<script>
+/* Scroll fade */
+const fades=document.querySelectorAll('.fade');
+const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){
+            entry.target.classList.add('show');
+        }
+    });
+},{threshold:0.3});
+fades.forEach(f=>observer.observe(f));
+
+/* Music */
+function playMusic(){
+    document.getElementById("bgMusic").play();
+    document.querySelector(".music-btn").style.display="none";
+}
+
+/* Slideshow */
+function startSlideshow(){
+    document.getElementById("slideshow").style.display="block";
+}
+
+/* Floating hearts */
+const container=document.querySelector('.floating-hearts');
+setInterval(()=>{
+    const heart=document.createElement('span');
+    heart.innerHTML='💖';
+    heart.style.left=Math.random()*100+'vw';
+    heart.style.animationDuration=4+Math.random()*4+'s';
+    heart.style.fontSize=14+Math.random()*20+'px';
+    container.appendChild(heart);
+    setTimeout(()=>heart.remove(),8000);
+},400);
+</script>
+
+</body>
+</html>
